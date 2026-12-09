@@ -5,7 +5,7 @@
 #   ops/update.sh --theme   also overwrite themes/PaperMod with upstream (review with git diff afterwards)
 #
 # The Hugo version lives only in ops/hugo-version (deploy.sh checks it). To change it: edit that file,
-# install that release in ~/.local/bin, and tell the server's Hugo owner if they still build there.
+# install that release in ~/.local/bin (and on the other machines you deploy from). The server has no Hugo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

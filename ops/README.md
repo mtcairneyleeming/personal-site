@@ -13,7 +13,7 @@ ops/update.sh                  # report newer Hugo / PaperMod upstream, build, g
 ops/update.sh --theme          # also overwrite themes/PaperMod with upstream
 ```
 
-- Hugo is pinned in `ops/hugo-version` (0.170.1, the server's version). `deploy.sh` refuses another local
+- Hugo is pinned in `ops/hugo-version` (0.170.1; the server has no Hugo since 2026-12-09, everything is built here). `deploy.sh` refuses another local
   version unless you pass `--any-hugo`. Install it with the release tarball from
   https://github.com/gohugoio/hugo/releases into `~/.local/bin`.
 - The handwriting step runs with `uv run --locked`, so uv must be installed and `uv.lock` must match
