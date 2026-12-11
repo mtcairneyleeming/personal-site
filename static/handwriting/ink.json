@@ -19,16 +19,7 @@
         },
         {
           "text": "Cairney-Leeming",
-          "src": "words/d0ebb95d249ad65baee4-2-572b1316bc27f716.svg",
-          "width": 17.8419,
-          "height": 4.6678,
-          "descender": 1.8517,
-          "guides": {
-            "cap": 2.7099,
-            "x": 1.0831,
-            "base": -0.0015,
-            "bottom": 1.0001
-          }
+          "evicted": true
         }
       ]
     },
@@ -206,16 +197,7 @@
         },
         {
           "text": "(ISTA),",
-          "src": "words/31a3b8cfc8a616127a72-14-b0887f63c6d1a076.svg",
-          "width": 8.5091,
-          "height": 3.5996,
-          "descender": 0.7409,
-          "guides": {
-            "cap": 2.7099,
-            "x": 1.0831,
-            "base": -0.0015,
-            "bottom": 1.0001
-          }
+          "evicted": true
         },
         {
           "text": "near",
@@ -824,29 +806,11 @@
         },
         {
           "text": "ELLIS",
-          "src": "words/6c72ea455b23a81a6610-7-e670c1710a60090a.svg",
-          "width": 6.6658,
-          "height": 2.6389,
-          "descender": 0.4281,
-          "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
-          }
+          "evicted": true
         },
         {
           "text": "PhD",
-          "src": "words/6c72ea455b23a81a6610-8-aaa5b191b8b70790.svg",
-          "width": 3.8125,
-          "height": 2.5642,
-          "descender": 0.4791,
-          "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
-          }
+          "evicted": true
         },
         {
           "text": "Program,",
@@ -1034,80 +998,1696 @@
       "words": [
         {
           "text": "Preprint",
-          "src": "words/7269f8a7d3780148f923-1-530f6256c0ce32ed.svg",
-          "width": 7.1851,
-          "height": 4.0813,
-          "descender": 1.4868,
-          "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
-          }
+          "evicted": true
         },
         {
           "text": "available:",
-          "src": "words/7269f8a7d3780148f923-2-dff48ba735b3c01a.svg",
-          "width": 9.3495,
-          "height": 3.0188,
-          "descender": 0.1414,
+          "evicted": true
+        },
+        {
+          "text": "Data",
+          "evicted": true
+        },
+        {
+          "text": "Reconstruction",
+          "evicted": true
+        },
+        {
+          "text": "under",
+          "evicted": true
+        },
+        {
+          "text": "DP",
+          "evicted": true
+        }
+      ]
+    },
+    "7d7f1c6bbdac2fe2351f": {
+      "fingerprint": "ab75d9eb783d574c39214f28a58be39fb59c52da66a15076baf124531495ba81",
+      "words": [
+        {
+          "text": "what",
+          "src": "words/7d7f1c6bbdac2fe2351f-1-1cf24b4cb6e773f6.svg",
+          "sheet": "2026-12-11-home",
+          "width": 4.3695,
+          "height": 2.4869,
+          "descender": 0.1409,
           "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "it",
+          "src": "words/7d7f1c6bbdac2fe2351f-2-2019efe6ab9ce62b.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.4226,
+          "height": 2.4559,
+          "descender": 0.0383,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "guarantees",
+          "src": "words/7d7f1c6bbdac2fe2351f-3-92c80c00bdacab03.svg",
+          "sheet": "2026-12-11-home",
+          "width": 9.6249,
+          "height": 3.7563,
+          "descender": 0.9156,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "against",
+          "src": "words/7d7f1c6bbdac2fe2351f-4-9952d9176f82cae2.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.4026,
+          "height": 3.3044,
+          "descender": 1.0204,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "data",
+          "src": "words/7d7f1c6bbdac2fe2351f-5-3332cbdc596d25b3.svg",
+          "sheet": "2026-12-11-home",
+          "width": 4.7228,
+          "height": 2.6078,
+          "descender": 0.1041,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "reconstruction,",
+          "src": "words/7d7f1c6bbdac2fe2351f-6-0b04551a42718647.svg",
+          "sheet": "2026-12-11-home",
+          "width": 12.5238,
+          "height": 3.0098,
+          "descender": 0.368,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "and",
+          "src": "words/7d7f1c6bbdac2fe2351f-7-c9a7b47ababc666c.svg",
+          "sheet": "2026-12-11-home",
+          "width": 4.8777,
+          "height": 2.873,
+          "descender": 0.4593,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "how",
+          "src": "words/7d7f1c6bbdac2fe2351f-8-be21691be0f600bc.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.9556,
+          "height": 2.1512,
+          "descender": 0.244,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "it",
+          "src": "words/7d7f1c6bbdac2fe2351f-9-3baed73474e4a36e.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.7842,
+          "height": 2.7626,
+          "descender": 0.1381,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "implies",
+          "src": "words/7d7f1c6bbdac2fe2351f-10-52bd7813c07307e3.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.2055,
+          "height": 3.2991,
+          "descender": 0.8921,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "generalization.",
+          "src": "words/7d7f1c6bbdac2fe2351f-11-21e44114aabaeffb.svg",
+          "sheet": "2026-12-11-home",
+          "width": 15.6278,
+          "height": 3.5857,
+          "descender": 1.1899,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        }
+      ]
+    },
+    "c652b858718d7efb71dd": {
+      "fingerprint": "8cf741a7f50588a4c77ddbe7599a6a20b6878c89151ada866c4d63c8e5be7126",
+      "words": [
+        {
+          "text": "Personal",
+          "src": "words/c652b858718d7efb71dd-1-ebae646744a2d490.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.0795,
+          "height": 2.1798,
+          "descender": 0.1152,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Projects",
+          "src": "words/c652b858718d7efb71dd-2-ba712c52de5e7a8a.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.3602,
+          "height": 4.1418,
+          "descender": 1.7938,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        }
+      ]
+    },
+    "95cac8240e0cb23caf3d": {
+      "fingerprint": "8c6bc099534a0251b576f6b88bd2db124ae9497c64bd9242e92a6aec23e6a73a",
+      "words": [
+        {
+          "text": "Blog",
+          "src": "words/95cac8240e0cb23caf3d-1-9f9fbf1a85633625.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.3626,
+          "height": 3.1577,
+          "descender": 1.1131,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        }
+      ]
+    },
+    "4f94ff42b2c20167e7ba": {
+      "fingerprint": "45c0090859ef8da73d3f78f4895c7d3e3138d2ca007220213c3e19790fea5440",
+      "words": [
+        {
+          "text": "Our",
+          "src": "words/4f94ff42b2c20167e7ba-1-44959d5277be3544.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.561,
+          "height": 2.0792,
+          "descender": 0.1758,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "work",
+          "src": "words/4f94ff42b2c20167e7ba-2-3d3942b83ffd0cd7.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.5621,
+          "height": 2.3227,
+          "descender": 0.0383,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "with",
+          "src": "words/4f94ff42b2c20167e7ba-3-0aa0516255de2ad4.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.542,
+          "height": 3.0341,
+          "descender": 0.1695,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Simone",
+          "src": "words/4f94ff42b2c20167e7ba-4-7d3a02b664213b4f.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.2166,
+          "height": 2.3372,
+          "descender": 0.1091,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Bombari",
+          "src": "words/4f94ff42b2c20167e7ba-5-fb7b5e990a1e68aa.svg",
+          "sheet": "2026-12-11-home",
+          "width": 7.3082,
+          "height": 3.0542,
+          "descender": 0.5649,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "and",
+          "src": "words/4f94ff42b2c20167e7ba-6-2540c86a24797783.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.4178,
+          "height": 2.3299,
+          "descender": 0.0383,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Marco",
+          "src": "words/4f94ff42b2c20167e7ba-7-f9554ec15af345b0.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.0185,
+          "height": 2.5996,
+          "descender": 0.3294,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Mondelli,",
+          "src": "words/4f94ff42b2c20167e7ba-8-a203f7d2aa0ab29a.svg",
+          "sheet": "2026-12-11-home",
+          "width": 7.4361,
+          "height": 2.649,
+          "descender": 0.1483,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "“A",
+          "src": "words/4f94ff42b2c20167e7ba-9-25147b94156ef271.svg",
+          "sheet": "2026-12-11-home",
+          "width": 2.6251,
+          "height": 2.8594,
+          "descender": 0.6425,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Sharp",
+          "src": "words/4f94ff42b2c20167e7ba-10-9d0a88bc797db34b.svg",
+          "sheet": "2026-12-11-home",
+          "width": 4.9573,
+          "height": 2.6837,
+          "descender": 0.8447,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Transition",
+          "src": "words/4f94ff42b2c20167e7ba-11-4374c9208cddf338.svg",
+          "sheet": "2026-12-11-home",
+          "width": 10.3715,
+          "height": 2.465,
+          "descender": 0.1952,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "in",
+          "src": "words/4f94ff42b2c20167e7ba-12-05eb4e5673620bcd.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.6729,
+          "height": 1.8799,
+          "descender": 0.1376,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
           }
         },
         {
           "text": "Data",
-          "src": "words/7269f8a7d3780148f923-3-db5292edc2878514.svg",
-          "width": 4.9871,
-          "height": 2.5294,
-          "descender": 0.1414,
+          "src": "words/4f94ff42b2c20167e7ba-13-30e8709870c36fdc.svg",
+          "sheet": "2026-12-11-home",
+          "width": 5.1466,
+          "height": 2.4717,
+          "descender": 0.2301,
           "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
           }
         },
         {
           "text": "Reconstruction",
-          "src": "words/7269f8a7d3780148f923-4-313b1e4f05d50206.svg",
-          "width": 12.8989,
-          "height": 2.6968,
-          "descender": 0.3219,
+          "src": "words/4f94ff42b2c20167e7ba-14-2d795db38554d4d1.svg",
+          "sheet": "2026-12-11-home",
+          "width": 13.6227,
+          "height": 2.8755,
+          "descender": 0.3123,
           "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
           }
         },
         {
           "text": "under",
-          "src": "words/7269f8a7d3780148f923-5-801d4f0ccf765ca4.svg",
-          "width": 4.8476,
-          "height": 2.5886,
-          "descender": 0.1868,
+          "src": "words/4f94ff42b2c20167e7ba-15-33f3a8c4f70f20d9.svg",
+          "sheet": "2026-12-11-home",
+          "width": 5.3506,
+          "height": 2.4979,
+          "descender": 0.0531,
           "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
           }
         },
         {
-          "text": "DP",
-          "src": "words/7269f8a7d3780148f923-6-bc2f1e94adbee1fe.svg",
-          "width": 3.4663,
-          "height": 2.6442,
-          "descender": 0.2597,
+          "text": "Differential",
+          "src": "words/4f94ff42b2c20167e7ba-16-1c39caf32bb6e8d2.svg",
+          "sheet": "2026-12-11-home",
+          "width": 12.9724,
+          "height": 5.6959,
+          "descender": 2.8037,
           "guides": {
-            "cap": 1.9631,
-            "x": 1.1316,
-            "base": 0.0229,
-            "bottom": 1.3075
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Privacy”,",
+          "src": "words/4f94ff42b2c20167e7ba-17-0832604055b5e301.svg",
+          "sheet": "2026-12-11-home",
+          "width": 8.2047,
+          "height": 3.4691,
+          "descender": 1.0859,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "is",
+          "src": "words/4f94ff42b2c20167e7ba-18-e10bc5aea90e9e15.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.319,
+          "height": 1.9644,
+          "descender": 0.1002,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "now",
+          "src": "words/4f94ff42b2c20167e7ba-19-1cdf9973bc2d51c3.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.5399,
+          "height": 1.4251,
+          "descender": 0.1695,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "available",
+          "src": "words/4f94ff42b2c20167e7ba-20-21aaa997b7fbd2d3.svg",
+          "sheet": "2026-12-11-home",
+          "width": 9.2607,
+          "height": 3.0522,
+          "descender": 0.2115,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/4f94ff42b2c20167e7ba-21-e29e020a9eaf631d.svg",
+          "sheet": "2026-12-11-home",
+          "width": 2.4383,
+          "height": 2.9356,
+          "descender": 0.1148,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "arXiv:2609.37344."
+        }
+      ]
+    },
+    "d3b5d0d1c02c98c09582": {
+      "fingerprint": "58323155d4ef175972e14f8b40eb4f85863e0f096008b63e0ecef2c3d99cd22c",
+      "words": [
+        {
+          "text": "Posters",
+          "src": "words/d3b5d0d1c02c98c09582-1-2abf2704d53c2c83.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.6978,
+          "height": 2.2664,
+          "descender": 0.1663,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/d3b5d0d1c02c98c09582-2-511af9b06c6450c9.svg",
+          "sheet": "2026-12-11-home",
+          "width": 2.0623,
+          "height": 2.2577,
+          "descender": 0.0669,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "TPDP",
+          "src": "words/d3b5d0d1c02c98c09582-3-35f5f0adf2a37d71.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.0016,
+          "height": 2.4621,
+          "descender": 0.3271,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "and",
+          "src": "words/d3b5d0d1c02c98c09582-4-85e15ca0b7998f3a.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.5922,
+          "height": 2.5774,
+          "descender": 0.0987,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "FORC",
+          "src": "words/d3b5d0d1c02c98c09582-5-9092b5fb1f65d1b5.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.5626,
+          "height": 2.2382,
+          "descender": 0.1546,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        }
+      ]
+    },
+    "29f9253f25a309b7dcc0": {
+      "fingerprint": "672d246f6d24e2e84ee866ed99becfc49240fa985fa1931807f8392435cbe075",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "presented"
+        },
+        {
+          "text": "posters"
+        },
+        {
+          "text": "on"
+        },
+        {
+          "text": "private",
+          "src": "words/29f9253f25a309b7dcc0-5-7c718675abfb6cb2.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.8682,
+          "height": 3.4239,
+          "descender": 1.0981,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "worst-group",
+          "src": "words/29f9253f25a309b7dcc0-6-6b4bd19291504f53.svg",
+          "sheet": "2026-12-11-home",
+          "width": 12.0691,
+          "height": 3.9718,
+          "descender": 1.2002,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "optimization",
+          "src": "words/29f9253f25a309b7dcc0-7-8a667cfc6ae3672e.svg",
+          "sheet": "2026-12-11-home",
+          "width": 15.0172,
+          "height": 4.5425,
+          "descender": 1.6617,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "(arXiv:2602.10820)",
+          "src": "words/29f9253f25a309b7dcc0-8-7b9e07488f70b390.svg",
+          "sheet": "2026-12-11-home",
+          "width": 23.8875,
+          "height": 3.9903,
+          "descender": 0.9563,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/29f9253f25a309b7dcc0-9-323f7d9ba91598fc.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.5579,
+          "height": 2.6738,
+          "descender": 0.0383,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "the",
+          "src": "words/29f9253f25a309b7dcc0-10-08553158861a002f.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.4984,
+          "height": 2.5916,
+          "descender": 0.0383,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Theory",
+          "src": "words/29f9253f25a309b7dcc0-11-add2e4e891deeb4e.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.8343,
+          "height": 4.0452,
+          "descender": 1.754,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "and",
+          "src": "words/29f9253f25a309b7dcc0-12-023db6ce0702ed64.svg",
+          "sheet": "2026-12-11-home",
+          "width": 3.7242,
+          "height": 2.8382,
+          "descender": 0.1993,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Practice",
+          "src": "words/29f9253f25a309b7dcc0-13-c10f59d44f3d4eb1.svg",
+          "sheet": "2026-12-11-home",
+          "width": 7.3957,
+          "height": 2.9336,
+          "descender": 0.2854,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "of",
+          "src": "words/29f9253f25a309b7dcc0-14-025cc97bcd3dfa47.svg",
+          "sheet": "2026-12-11-home",
+          "width": 1.9845,
+          "height": 4.9895,
+          "descender": 2.0073,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Differential",
+          "src": "words/29f9253f25a309b7dcc0-15-cd67d0676ef39312.svg",
+          "sheet": "2026-12-11-home",
+          "width": 11.5395,
+          "height": 5.3273,
+          "descender": 2.4139,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "Privacy",
+          "src": "words/29f9253f25a309b7dcc0-16-a63e9c0ba6db10e5.svg",
+          "sheet": "2026-12-11-home",
+          "width": 6.254,
+          "height": 3.7745,
+          "descender": 1.0764,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "(TPDP)",
+          "src": "words/29f9253f25a309b7dcc0-17-7d74f3546d1be746.svg",
+          "sheet": "2026-12-11-home",
+          "width": 8.8422,
+          "height": 3.4288,
+          "descender": 0.535,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        },
+        {
+          "text": "workshop",
+          "src": "words/29f9253f25a309b7dcc0-18-d8b6ba4dd1843e67.svg",
+          "sheet": "2026-12-11-home",
+          "width": 9.5593,
+          "height": 4.0101,
+          "descender": 1.2978,
+          "guides": {
+            "cap": 1.9681,
+            "x": 1.1547,
+            "base": 0.0701,
+            "bottom": 1.2313
+          }
+        }
+      ]
+    },
+    "bc8430ef9445063906ec": {
+      "fingerprint": "ac101181c72cd822c011a31db54fbafc0d3dce53f7d53c2a1ce8d37784a1dc85",
+      "words": [
+        {
+          "text": "and",
+          "src": "words/bc8430ef9445063906ec-1-4d10148cf78e8e9d.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 3.3408,
+          "height": 2.343,
+          "descender": 0.2007,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/bc8430ef9445063906ec-2-593a29d8e1458526.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.9855,
+          "height": 2.6648,
+          "descender": 0.1356,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "the",
+          "src": "words/bc8430ef9445063906ec-3-d5580abd050ca869.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 2.5979,
+          "height": 2.2812,
+          "descender": 0.0352,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Symposium",
+          "src": "words/bc8430ef9445063906ec-4-51b2b24c52069e4d.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 9.3286,
+          "height": 3.7542,
+          "descender": 1.6358,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "on",
+          "src": "words/bc8430ef9445063906ec-5-ed430bc7da71a59f.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.832,
+          "height": 1.3391,
+          "descender": 0.1377,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Foundations",
+          "src": "words/bc8430ef9445063906ec-6-96d59db75240d33d.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 10.4279,
+          "height": 2.3914,
+          "descender": 0.1357,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "of",
+          "src": "words/bc8430ef9445063906ec-7-489d88e5f685c956.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.7418,
+          "height": 3.9726,
+          "descender": 1.4585,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Responsible",
+          "src": "words/bc8430ef9445063906ec-8-835ee39735729fb1.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 13.0208,
+          "height": 4.0302,
+          "descender": 1.1606,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Computing",
+          "src": "words/bc8430ef9445063906ec-9-5940d10c7df275f6.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 9.9114,
+          "height": 3.7845,
+          "descender": 1.3411,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "(FORC),",
+          "src": "words/bc8430ef9445063906ec-10-1b9a15d135077453.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 9.0321,
+          "height": 2.7137,
+          "descender": 0.2728,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "both",
+          "src": "words/bc8430ef9445063906ec-11-535c1b7ac098e40c.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.3935,
+          "height": 2.9467,
+          "descender": 0.0352,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "in",
+          "src": "words/bc8430ef9445063906ec-12-84b308d25233ab22.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.6179,
+          "height": 1.8272,
+          "descender": 0.1366,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Boston.",
+          "src": "words/bc8430ef9445063906ec-13-6552f200227d87f0.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.7476,
+          "height": 2.6684,
+          "descender": 0.2074,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        }
+      ]
+    },
+    "94ef1efa0315f137aa11": {
+      "fingerprint": "1fc37b69fc1a24ded753e345418e67c47f7867c1fceae957ad8fc754fa0163e5",
+      "words": [
+        {
+          "text": "Preprint",
+          "src": "words/94ef1efa0315f137aa11-1-e078bd7e49d40781.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.33,
+          "height": 3.0366,
+          "descender": 0.8799,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "available:",
+          "src": "words/94ef1efa0315f137aa11-2-2f14f61ae447808e.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 9.2058,
+          "height": 2.5887,
+          "descender": 0.1881,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "From",
+          "src": "words/94ef1efa0315f137aa11-3-ec4d0de07af8bee2.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.1109,
+          "height": 2.2568,
+          "descender": 0.2184,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Privacy",
+          "src": "words/94ef1efa0315f137aa11-4-aa72faf83900f4ea.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 7.4136,
+          "height": 3.5601,
+          "descender": 1.3645,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "to",
+          "src": "words/94ef1efa0315f137aa11-5-330d726bb7f3c414.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 2.1484,
+          "height": 2.219,
+          "descender": 0.1822,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Generalization",
+          "src": "words/94ef1efa0315f137aa11-6-365bee7ca4670dd4.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 15.0844,
+          "height": 2.8368,
+          "descender": 0.3267,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        }
+      ]
+    },
+    "9e96136849685cb72f84": {
+      "fingerprint": "ed141c60e58d24a116887f1515af75f208442258c9013f4cc30d377918176429",
+      "words": [
+        {
+          "text": "Our",
+          "src": "words/9e96136849685cb72f84-1-7d342ad5b667cfd5.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 5.4814,
+          "height": 3.5299,
+          "descender": 0.97,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "work",
+          "src": "words/9e96136849685cb72f84-2-227075d049a24ba1.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.0495,
+          "height": 2.347,
+          "descender": 0.097,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "with",
+          "src": "words/9e96136849685cb72f84-3-01ca248888a3e3d9.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 3.9426,
+          "height": 2.6793,
+          "descender": 0.3903,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Christoph",
+          "src": "words/9e96136849685cb72f84-4-4e30664cf1edf8db.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 7.801,
+          "height": 3.6949,
+          "descender": 1.5011,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Lampert",
+          "src": "words/9e96136849685cb72f84-5-36b7ebc0f725d169.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.9182,
+          "height": 3.0851,
+          "descender": 1.3691,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "and",
+          "src": "words/9e96136849685cb72f84-6-6df015cb6e9ee9ea.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 3.628,
+          "height": 2.2825,
+          "descender": 0.3078,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Hossein",
+          "src": "words/9e96136849685cb72f84-7-f43a1ea57a2a49cf.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 7.4617,
+          "height": 2.5903,
+          "descender": 0.3336,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Zakerinia,",
+          "src": "words/9e96136849685cb72f84-8-0f0c8cf654cb111e.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 11.3595,
+          "height": 2.7755,
+          "descender": 0.3172,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "“From",
+          "src": "words/9e96136849685cb72f84-9-f14600f9bd0f71e4.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 5.8823,
+          "height": 2.1555,
+          "descender": 0.2241,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Privacy",
+          "src": "words/9e96136849685cb72f84-10-fa15f5222ff3506d.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.6039,
+          "height": 3.1068,
+          "descender": 0.9247,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "to",
+          "src": "words/9e96136849685cb72f84-11-1898c67904df0faf.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.8541,
+          "height": 2.0811,
+          "descender": 0.0352,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Generalization:",
+          "src": "words/9e96136849685cb72f84-12-86d19e36fee3ef6a.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 13.9885,
+          "height": 2.6327,
+          "descender": 0.1118,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        }
+      ]
+    },
+    "8039d6c4f683fa82197e": {
+      "fingerprint": "e63dccab8b1e06726bbd842e21f0403b3cae1dbb5402489d5da7676e5c4f7516",
+      "words": [
+        {
+          "text": "Linear",
+          "src": "words/8039d6c4f683fa82197e-1-d4b5f24c1a97b381.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.1269,
+          "height": 2.3267,
+          "descender": 0.3859,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Max-Information",
+          "src": "words/8039d6c4f683fa82197e-2-c994645850e4adb7.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 16.7822,
+          "height": 3.9335,
+          "descender": 1.4986,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Bounds",
+          "src": "words/8039d6c4f683fa82197e-3-cea2a3fe344b00a9.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.1138,
+          "height": 2.9833,
+          "descender": 0.4865,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "for",
+          "src": "words/8039d6c4f683fa82197e-4-fb0c5d08bcb8602e.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 3.1467,
+          "height": 3.1447,
+          "descender": 0.9573,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Differentially",
+          "src": "words/8039d6c4f683fa82197e-5-cc4aa49dc77e44a8.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 11.1186,
+          "height": 4.6078,
+          "descender": 1.9359,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Private",
+          "src": "words/8039d6c4f683fa82197e-6-bb35cc45ff2ea41d.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.5695,
+          "height": 2.6454,
+          "descender": 0.2248,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Learning",
+          "src": "words/8039d6c4f683fa82197e-7-62e71af05d23f724.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.5999,
+          "height": 3.2561,
+          "descender": 1.1973,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Algorithms”,",
+          "src": "words/8039d6c4f683fa82197e-8-0e211171bdfb152e.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 11.603,
+          "height": 3.2851,
+          "descender": 1.2106,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "is",
+          "src": "words/8039d6c4f683fa82197e-9-3af6f16919cf6ea1.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.1785,
+          "height": 2.018,
+          "descender": 0.3142,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "now",
+          "src": "words/8039d6c4f683fa82197e-10-fcc3947dc5545f83.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 3.8708,
+          "height": 1.6216,
+          "descender": 0.2695,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "available",
+          "src": "words/8039d6c4f683fa82197e-11-cde15a9eff223414.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 10.0748,
+          "height": 3.0352,
+          "descender": 0.3024,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/8039d6c4f683fa82197e-12-6ae9559beb5f2930.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 2.1021,
+          "height": 2.2329,
+          "descender": 0.0923,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "arXiv:2605.26222.",
+          "src": "words/8039d6c4f683fa82197e-13-b31ee89dd1c54f85.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 25.6884,
+          "height": 2.4873,
+          "descender": 0.318,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        }
+      ]
+    },
+    "53f3e28baa64556b0698": {
+      "fingerprint": "6d2cf01c766fc41f70b281c92efb3e6aeb80e575ac7cfce6cc3218f1c984d4a0",
+      "words": [
+        {
+          "text": "Preprint",
+          "src": "words/53f3e28baa64556b0698-1-0b8ef63bdda58775.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 6.8874,
+          "height": 3.5836,
+          "descender": 1.2799,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "available:",
+          "src": "words/53f3e28baa64556b0698-2-9b6732b7407a676b.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 10.3139,
+          "height": 3.033,
+          "descender": 0.2835,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Private",
+          "src": "words/53f3e28baa64556b0698-3-135bf178a15aaf4a.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 8.3243,
+          "height": 2.8062,
+          "descender": 0.1969,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Worst-Group",
+          "src": "words/53f3e28baa64556b0698-4-4dd19fd559253b77.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 13.4841,
+          "height": 3.3291,
+          "descender": 1.2469,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Optimization",
+          "src": "words/53f3e28baa64556b0698-5-696903703111797c.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 14.2733,
+          "height": 3.544,
+          "descender": 1.2774,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        }
+      ]
+    },
+    "3c0c83a2e27ad915cb28": {
+      "fingerprint": "098f49bdbca5b4286bac0296c94386cd02b5e29831c5ff74a122da4602e9cbf4",
+      "words": [
+        {
+          "text": "Our",
+          "src": "words/3c0c83a2e27ad915cb28-1-3506e60c9b124fb8.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.5436,
+          "height": 2.1212,
+          "descender": 0.2686,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "recent",
+          "src": "words/3c0c83a2e27ad915cb28-2-f0363a795c92bd6a.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.9455,
+          "height": 2.5001,
+          "descender": 0.1393,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "work",
+          "src": "words/3c0c83a2e27ad915cb28-3-7434f7307cb24009.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.3329,
+          "height": 2.4563,
+          "descender": 0.3714,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "on",
+          "src": "words/3c0c83a2e27ad915cb28-4-170666cefc0b6f1a.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.9607,
+          "height": 1.5545,
+          "descender": 0.4602,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "“Adaptive",
+          "src": "words/3c0c83a2e27ad915cb28-5-4e0e510fb597c697.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 10.4451,
+          "height": 3.6537,
+          "descender": 1.1739,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "Sampling"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "Clipping"
+        },
+        {
+          "text": "for"
+        },
+        {
+          "text": "Private"
+        },
+        {
+          "text": "Worst-Case"
+        },
+        {
+          "text": "Group"
+        },
+        {
+          "text": "Optimization”"
+        },
+        {
+          "text": "is"
+        },
+        {
+          "text": "now",
+          "src": "words/3c0c83a2e27ad915cb28-15-298548feaddda553.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 4.3595,
+          "height": 1.4673,
+          "descender": 0.2209,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "available",
+          "src": "words/3c0c83a2e27ad915cb28-16-c6ffe73b66ce9eb9.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 10.0041,
+          "height": 3.4276,
+          "descender": 0.3491,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "at",
+          "src": "words/3c0c83a2e27ad915cb28-17-fd39b0e66a1f1c87.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 1.9998,
+          "height": 2.4638,
+          "descender": 0.0352,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
+          }
+        },
+        {
+          "text": "arXiv:2602.10820.",
+          "src": "words/3c0c83a2e27ad915cb28-18-de04cdb9b980bbb0.svg",
+          "sheet": "2026-12-11-home-2",
+          "width": 23.2067,
+          "height": 2.621,
+          "descender": 0.2935,
+          "guides": {
+            "cap": 1.8327,
+            "x": 1.0843,
+            "base": 0.0865,
+            "bottom": 1.1108
           }
         }
       ]
