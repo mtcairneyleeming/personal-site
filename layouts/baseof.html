@@ -25,12 +25,14 @@
 
         {{- block "main" . }}{{ end }}
     </main>
+    {{- if partial "handwriting-enabled.html" . }}
     <button class="handwriting-toggle" type="button" role="switch" aria-checked="false" hidden>
         <span class="handwriting-track" aria-hidden="true"></span>
         <span>Handwriting</span>
         <span class="handwriting-demo-badge" hidden>Demo</span>
     </button>
     <script defer src="{{ "js/handwriting.js" | relURL }}" data-manifest="{{ "handwriting/ink.json" | relURL }}"></script>
+    {{- end }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 </body>
 </html>

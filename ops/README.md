@@ -29,6 +29,13 @@ ops/update.sh --theme          # also overwrite themes/PaperMod with upstream
 
 ## Previewing handwriting
 
+Handwriting mode is switched by `params.handwriting` in `config.yml`. With `false`, builds
+(and so `ops/deploy.sh`) leave it out entirely: no switch, script, ink or markers. Set
+`HUGO_PARAMS_HANDWRITING=true` or `false` to override it for one build, e.g.
+`HUGO_PARAMS_HANDWRITING=true ops/deploy.sh`. The local preview below always has it on. The
+templates check the setting through `layouts/_partials/handwriting-enabled.html`.
+
+
 Everything here runs locally, with no deploy. Run these commands from the site directory with
 Hugo and [uv](https://docs.astral.sh/uv/) available. The Python tools are a uv project:
 `pyproject.toml` lists the dependencies (ReportLab, PyMuPDF) and `uv.lock` pins them. `uv run`

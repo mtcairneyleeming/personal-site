@@ -33,6 +33,10 @@ params:
     defaultTheme: light
     hideFooter: false
     disableThemeToggle: true
+    # Handwriting mode (ops/README.md). false builds the site without it: no switch, script,
+    # ink or markers. Override per build with HUGO_PARAMS_HANDWRITING=true|false. The local
+    # preview (ops/handwriting.py prepare) always has it on.
+    handwriting: false
     ShowShareButtons: false
     ShowReadingTime: false
     disableSpecial1stPost: true

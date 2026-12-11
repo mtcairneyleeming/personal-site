@@ -251,14 +251,22 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build(public, base_url):
-    """Build the site with Hugo into public, replacing an earlier build there."""
+def build(public, base_url, handwriting=None):
+    """Build the site with Hugo into public, replacing an earlier build there.
+
+    handwriting, if given, overrides params.handwriting in config.yml for this build.
+    """
+    import os
+
     if public.exists() and any(public.iterdir()) and not (public / "index.html").is_file():
         raise ValueError(f"{public} is not empty and holds no earlier build, so it will not be cleaned")
     command = ["hugo", "build", "--cleanDestinationDir", "-d", str(public)]
     if base_url:
         command += ["--baseURL", base_url]
-    if subprocess.run(command, cwd=SITE, check=False).returncode != 0:
+    env = dict(os.environ)
+    if handwriting is not None:
+        env["HUGO_PARAMS_HANDWRITING"] = str(handwriting).lower()
+    if subprocess.run(command, cwd=SITE, env=env, check=False).returncode != 0:
         raise ValueError("Hugo build failed")
 
 
@@ -269,10 +277,19 @@ def prepare(public, catalog, base_url):
         catalog = catalog or WORKSPACE / "catalog.json"
         base_url = base_url or PREVIEW_URL
     public = public.resolve()
-    build(public, base_url)
+    # The local preview is for the handwriting, so it is always on there.
+    build(public, base_url, handwriting=True if local else None)
     paths = sorted(public.rglob("*.html"), key=lambda path: (path != public / "index.html", path))
     if not (public / "index.html").is_file():
         raise ValueError(f"No Hugo homepage found in {public}")
+    if "js/handwriting.js" not in (public / "index.html").read_text(encoding="utf-8"):
+        # params.handwriting is off: ship nothing of it.
+        import shutil
+
+        shutil.rmtree(public / MANIFEST.parent, ignore_errors=True)
+        (public / "js" / "handwriting.js").unlink(missing_ok=True)
+        print("Handwriting is off (params.handwriting in config.yml): built without it.")
+        return
     entries = {}
     for path in paths:
         route = "/" + path.relative_to(public).as_posix().removesuffix("index.html")

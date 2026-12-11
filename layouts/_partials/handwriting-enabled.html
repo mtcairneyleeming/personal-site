@@ -1,0 +1,3 @@
+{{- /* Whether handwriting mode is on: params.handwriting in config.yml, or HUGO_PARAMS_HANDWRITING.
+       printf, because the setting is a bool in config.yml but a string from the environment. */ -}}
+{{- return eq (printf "%v" site.Params.handwriting) "true" -}}

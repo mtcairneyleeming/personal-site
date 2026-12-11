@@ -1,6 +1,6 @@
 {{- define "main" }}
 
-<article class="post-single" data-ink-source="{{ .RelPermalink }}">
+<article class="post-single"{{ if partial "handwriting-enabled.html" . }} data-ink-source="{{ .RelPermalink }}"{{ end }}>
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
