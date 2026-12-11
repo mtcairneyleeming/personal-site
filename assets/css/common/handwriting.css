@@ -96,8 +96,18 @@ body:has(.handwriting-toggle:not([hidden])) .nav {
     }
 
     /* The space between two handwritten prompts is outside both, so it needs the same width. */
-    .handwriting-passage:has(+ .handwriting-passage) {
+    .handwriting-passage:has(+ .handwriting-passage),
+    .handwriting-passage:has(+ * > .handwriting-passage:first-child) {
         margin-inline-end: 0.5em;
+    }
+
+    .handwriting-hidden-part {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .handwriting-word {
@@ -125,16 +135,26 @@ body:has(.handwriting-toggle:not([hidden])) .nav {
         user-select: none;
     }
 
-    /* Outranks theme image rules such as the homepage's round, bordered profile photo. */
-    .handwriting-word img.handwriting-visual {
+    /* The word's SVG masks a block of colour: the text colour, or --link-ink-color in links. */
+    .handwriting-word .handwriting-visual.handwriting-ink {
+        display: inline-block;
         max-inline-size: 100%;
         block-size: 1.2em;
-        object-fit: contain;
         vertical-align: -0.24em;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        transform: none;
+        background-color: currentColor;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        /* Printing drops background colours unless told otherwise. */
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    a .handwriting-word .handwriting-visual.handwriting-ink {
+        background-color: var(--link-ink-color);
     }
 
     /* ?handwriting=debug */
@@ -170,8 +190,35 @@ body:has(.handwriting-toggle:not([hidden])) .nav {
     .handwriting-guide-sheet-base { border-color: #1f6feb; border-block-start-style: dashed; }
     .handwriting-swatch.handwriting-guide-image { border: 1px dotted #bf3989; block-size: 0.8em; }
 
-    .handwriting-debug .handwriting-word img.handwriting-visual {
+    /* On the word, not the ink: the mask would clip an outline or background on the ink. */
+    .handwriting-debug .handwriting-word:has(.handwriting-ink) {
         outline: 1px dotted #bf3989;
+    }
+
+    .handwriting-debug .handwriting-word[data-ink-word] {
+        cursor: pointer;
+    }
+
+    .handwriting-debug .handwriting-word.handwriting-marked {
+        outline: 2px solid #cf222e;
+        background: rgb(207 34 46 / 0.12);
+    }
+
+    .handwriting-evict {
+        max-inline-size: 28em;
+        margin-block-start: 6px;
+        padding-block-start: 6px;
+        border-block-start: 1px solid var(--border);
+    }
+
+    .handwriting-evict button {
+        padding: 0 8px;
+        font: inherit;
+        color: var(--primary);
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        cursor: pointer;
     }
 
     .handwriting-debug-legend {

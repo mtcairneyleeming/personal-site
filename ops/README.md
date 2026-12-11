@@ -33,7 +33,7 @@ Everything here runs locally, with no deploy. Run these commands from the site d
 Hugo and [uv](https://docs.astral.sh/uv/) available. The Python tools are a uv project:
 `pyproject.toml` lists the dependencies (ReportLab, PyMuPDF) and `uv.lock` pins them. `uv run`
 creates `.venv/` and installs them on first use, and `uv add` or `uv remove` changes them.
-Local files go in `handwriting-worksheets/`, which git ignores.
+Local files go in `handwriting-worksheets/`, which git ignores except for `filled/`.
 
 ```sh
 uv run ops/handwriting.py prepare    # hugo build into handwriting-worksheets/site, then annotate
@@ -67,7 +67,9 @@ reached 4 mm on the first worksheets. The space below the baseline is one x-heig
 
 The importer does not rely on the guides alone. It measures where the small letters actually
 sit on each worksheet: the body of the lowercase is the densest band of ink, and the band's
-edges give the writing's own baseline and x-height. With fewer than 3 rows of writing, or an
+edges give the writing's own baseline and x-height. It measures along the centres of the
+strokes (drawn thin, `MEASURE_STROKE_WIDTH`), so the pen width does not change the size: a
+thicker pen gives thicker strokes on the site, not smaller writing. With fewer than 3 rows of writing, or an
 implausible result, it uses the printed guides; older worksheet maps without the dashed guide
 assume 0.4 of the capital height. The site sizes each word in CSS `ex`, so it follows the
 x-height of whichever font the browser uses. Typed EB Garamond measured the same way has a band
@@ -95,30 +97,40 @@ the Python standard library and Hugo.
 
 ### Importing a completed reMarkable worksheet
 
-Keep the blank PDF and its sibling JSON file. Put real worksheets in
-`handwriting-worksheets/blank/`. `src/sync.py handwriting` in `~/scripts/rm-sync` uploads
-each new blank PDF once to the **Handwriting** folder on the reMarkable. After you write on a
-worksheet, the sync exports it to `handwriting-worksheets/filled/` under the same file name, and
-again after each change. The sync deletes nothing. Trash a finished worksheet on the reMarkable,
-and the sync will not upload it again. If you change a blank after uploading it, save it under a
-new name.
+The completed worksheet exported from the reMarkable is the only file the import needs, so
+it is the one to keep: `handwriting-worksheets/filled/` is in git, and the rest of
+`handwriting-worksheets/` is not. After the writing pages, each worksheet has a page (more if
+needed) holding the whole worksheet map (prompt IDs, text and fingerprints, box and guide
+positions) as lines of small encoded text. Don't delete it on the reMarkable. The template lines are drawn only in the colours in `TEMPLATE_COLORS`
+(`ops/worksheet_map.py`), which no pen produces. The reMarkable export keeps the original page,
+text and colours included, and adds the pen strokes after it, so the importer reads the map from
+the page text and takes every path in another colour as ink.
+
+`worksheet` writes new worksheets to `handwriting-worksheets/blank/`. `src/sync.py handwriting`
+in rm-sync (`~/scripts/rm-sync`, or wherever it is checked out) uploads each new blank PDF once
+to the **Handwriting** folder on the reMarkable. After you write on a worksheet, the sync exports
+it to `handwriting-worksheets/filled/` under the same file name, and again after each change. The
+sync deletes nothing. Trash a finished worksheet on the reMarkable, and the sync will not upload
+it again. If you change a blank after uploading it, save it under a new name.
 
 ```sh
-uv run ops/handwriting.py worksheet --page /    # e.g. handwriting-worksheets/blank/2026-11-24-home.pdf
+uv run ops/handwriting.py worksheet --page /    # e.g. handwriting-worksheets/blank/2026-12-11-home.pdf
 (cd ~/scripts/rm-sync && uv run src/sync.py handwriting)   # upload; run again after writing
-uv run ops/handwriting.py import-pdf    # every filled worksheet; or name one, e.g. 2026-11-24-home
+uv run ops/handwriting.py import-pdf    # every filled worksheet; or name one, e.g. 2026-12-11-home
 uv run ops/handwriting.py prepare    # rebuild the preview with the new ink
+git add handwriting-worksheets/filled static/handwriting    # keep the exports with the ink
 ```
 
 Without an output path, `worksheet` names the PDF after the date and `--page`. The name ends in
 `home` for `/`, `notes` for `/notes/`, or `all` without `--page`. It adds `-2`, `-3`, and so on
-rather than replace an existing worksheet. The JSON map goes beside the PDF.
+rather than replace an existing worksheet. A JSON copy of the map goes beside the PDF, for
+`mock-export` and `import-mock`; the import does not use it.
 
-Without names, `import-pdf` imports every PDF in `filled/` that has its blank and map in
-`blank/`, oldest worksheet first, so ink for a prompt redrawn on a later worksheet wins. It
+Without names, `import-pdf` imports every PDF in `filled/`, in name order (so oldest first), so
+ink for a prompt redrawn on a later worksheet wins. It skips exports without a printed map:
+worksheets made before 2026-12-11 had their map only in the JSON beside the blank. It
 merges the ink into `static/handwriting/ink.json` (`--output` for another manifest). To import
-one worksheet, name it by its blank or filled PDF, or just its file name. For a completed PDF
-kept elsewhere, pass the blank and `--filled`. The ink lives
+one worksheet, name its PDF, or just its file name in `filled/`. The ink lives
 in `static/`, not `data/` or `content/`, because the browser fetches the manifest and each word's
 SVG as files. Hugo copies `static/` into the site unchanged. It reads `data/` only during the
 build, and `content/` holds pages. Every build includes the ink, but nothing goes live until you
@@ -127,18 +139,40 @@ git. `ops/deploy.sh` ships uncommitted ink too, with its usual `-dirty` warning.
 catalog leaves out prompts that already have ink, the next worksheet covers only the remaining
 prompts.
 
-The importer subtracts the blank worksheet vectors, uses the existing writing boxes and
-baselines, and writes an SVG per word next to the manifest. Completed prompts are merged into
-the manifest. Empty boxes are fine, and a prompt stays typed until every row in that prompt is
-present in an export. Keep the earlier writing on the same worksheet if you plan to finish a
-prompt later.
+The importer uses the writing boxes and baselines from the printed map, and writes an SVG per
+word next to the manifest. Every prompt with ink in at least one row is merged into the
+manifest. Words in rows without usable ink, because the box was left empty or its words could
+not be told apart (crossed out, say), have no image and stay typed on the site. A prompt with
+some ink counts as done, so `prepare` does not put it on the next worksheet. When a prompt
+already has ink, an import replaces only the words it has new ink for.
+
+When a row's gaps are ambiguous (the importer says it "could not confidently split the ink"),
+its words can be split by hand in `handwriting-worksheets/filled/word-breaks.json`, which is kept
+in git with the exports. It maps worksheet name, then `<prompt id>:<first word index>` of the row,
+to the x positions of the breaks between its words, in worksheet points:
+
+```json
+{"2026-12-11-home-2": {"8039d6c4f683fa82197e:10": [170.8, 214.0]}}
+```
+
+A break must fall in a gap, not through connected ink, and each word must keep some ink.
+
+To redraw words you don't like, open the preview with `?handwriting=debug` and click them;
+clicking again unmarks a word. Marks are kept across pages. **Copy command** in the debug key
+copies `uv run ops/handwriting.py evict <prompt id>:<word> ...`. Run it in the site directory. The
+words become typed text again (`evict` and `import-pdf` also update the local preview, so a reload
+shows the change), and `handwriting-worksheets/filled/evicted.json` (in git) records
+them under the worksheet their ink came from, so importing that worksheet again leaves them out.
+Their prompts count as pending, so the next `worksheet` includes them, with the rows to rewrite
+labelled `redraw`. Write at least those rows. Rows left empty keep their earlier ink, and the
+new ink replaces the evicted words when you import it.
 
 Writing over the edge of a box is fine. Each stroke goes to the box it overlaps most, or to the
 nearest box within one capital height when it touches none, and the word keeps the overhanging
 ink. On the site, each word image spans its ink, so a line grows only as far as its writing
 reaches above or below the typed text. The importer reports strokes further from every
 box, which it ignores, and rows whose word gaps are ambiguous. It uses the typed prompt to count
-the expected words, so check that the writing appears under the right words in the preview. It currently expects a vector export whose page layout matches the original PDF.
+the expected words, so check that the writing appears under the right words in the preview. It needs a vector export (no raster images) with the page proportions of the original PDF.
 
 ## One-time server setup (as root on the server)
 

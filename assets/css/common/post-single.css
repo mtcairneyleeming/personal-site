@@ -79,6 +79,12 @@
     color: currentColor; 
 }
 
+.post-content a,
+.entry-content a,
+.project-details a {
+    color: var(--link-color);
+}
+
 .post-content a code {
     margin: auto 0;
     border-radius: 0;

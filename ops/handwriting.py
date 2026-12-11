@@ -17,7 +17,8 @@ from math import isfinite
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-WORKSPACE = SITE / "handwriting-worksheets"  # gitignored
+# Only filled/ is kept in git: the reMarkable exports carry their own map.
+WORKSPACE = SITE / "handwriting-worksheets"
 PREVIEW_URL = "http://127.0.0.1:8321/"
 MANIFEST = Path("handwriting/ink.json")
 RM2_PAGE_SIZE = (1404 * 72 / 226, 1872 * 72 / 226)
@@ -26,7 +27,8 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 SKIP = {"aside", "button", "code", "math", "pre", "script", "style", "svg", "table", "template"}
 ENTITY = re.compile(r"&(?:#[xX][\da-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);")
 BOUNDARY = re.compile(r"""[.!?]+[”’"')\]]*(?=\s|$)|[;:](?=\s)|\s[—–]\s""")
-MARKER = re.compile(r'<span data-ink="[0-9a-f]{20}" data-ink-words="\d+:\d+">([^<]*)</span>')
+MARKER = re.compile(r'<span data-ink="[0-9a-f]{20}" data-ink-words="\d+:\d+"'
+                    r'(?: data-ink-part="\d+/\d+")?>([^<]*)</span>')
 ABBREVIATION = re.compile(r"(?:\b(?:[A-Z]|Dr|Mr|Mrs|Ms|Prof|vs|etc)|\b[ei]\.g)\.$")
 
 
@@ -184,26 +186,51 @@ class Page(HTMLParser):
                 }
 
     def mark_runs(self, runs, text, left, right, identity):
+        """Wrap the prompt's words in markers, one per text run (HTML text node).
+
+        Words inside one run share a marker. A word that crosses a tag boundary, such as
+        `<a>arXiv:2605.26222</a>.`, gets a marker for each piece (data-ink-part="1/2", "2/2"):
+        the browser shows the word's image in the first piece and hides the others.
+        """
         words = list(re.finditer(r"\S+", text[left:right]))
-        marked = False
+        bounds = []  # (start, end) of each run in text
         start = 0
         for run in runs:
-            end = start + len(run.text)
-            # Leave tokens that cross an HTML tag boundary in their original markup.
-            indexes = [i for i, word in enumerate(words)
-                       if start <= left + word.start() and left + word.end() <= end]
-            if indexes:
-                first, last = indexes[0], indexes[-1]
-                lo = left + words[first].start() - start
-                hi = left + words[last].end() - start
-                self.inserts.extend([
-                    (run.offset + run.offsets[lo],
-                     f'<span data-ink="{identity}" data-ink-words="{first}:{last + 1}">'),
-                    (run.offset + run.offsets[hi], "</span>"),
-                ])
-                marked = True
-            start = end
-        return marked
+            bounds.append((start, start + len(run.text)))
+            start += len(run.text)
+
+        def wrap(run, lo, hi, attributes):
+            self.inserts.extend([
+                (run.offset + run.offsets[lo], f'<span data-ink="{identity}" {attributes}>'),
+                (run.offset + run.offsets[hi], "</span>"),
+            ])
+
+        for run, (start, end) in zip(runs, bounds):
+            # Pieces of words, in document order: whole words share one marker.
+            pieces = []
+            for index, word in enumerate(words):
+                lo, hi = max(left + word.start(), start), min(left + word.end(), end)
+                if lo >= hi:
+                    continue
+                whole = (lo, hi) == (left + word.start(), left + word.end())
+                if whole and pieces and pieces[-1][0] == "whole":
+                    pieces[-1][2] = index
+                    pieces[-1][4] = hi
+                elif whole:
+                    pieces.append(["whole", index, index, lo, hi])
+                else:
+                    pieces.append(["part", index, index, lo, hi])
+            for kind, first, last, lo, hi in pieces:
+                if kind == "whole":
+                    wrap(run, lo - start, hi - start, f'data-ink-words="{first}:{last + 1}"')
+                    continue
+                word = words[first]
+                spans = [(a, b) for a, b in bounds
+                         if max(left + word.start(), a) < min(left + word.end(), b)]
+                number = spans.index((start, end)) + 1
+                wrap(run, lo - start, hi - start,
+                     f'data-ink-words="{first}:{first + 1}" data-ink-part="{number}/{len(spans)}"')
+        return bool(words)
 
     def markup(self):
         output = []
@@ -263,7 +290,11 @@ def prepare(public, catalog, base_url):
     if catalog:
         for entry in entries.values():
             ink = current["entries"].get(entry["id"], {})
-            entry["pending"] = current["demo"] or ink.get("fingerprint") != entry["fingerprint"]
+            same = ink.get("fingerprint") == entry["fingerprint"]
+            # Words evicted for redrawing; words left blank on purpose are not.
+            entry["redraw"] = [index for index, word in enumerate(ink.get("words", []))
+                               if same and word.get("evicted")]
+            entry["pending"] = current["demo"] or not same or bool(entry["redraw"])
         write_json(catalog, list(entries.values()))
     print(f"Prepared {len(paths)} HTML files and collected {len(entries)} writing prompts.")
     if local:
@@ -281,12 +312,33 @@ def new_worksheet_path(page):
     return path
 
 
-def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_height_mm):
+def even_lines(text, min_width, max_width, split):
+    """Split text into as few lines as fit max_width, with the lines as even as possible.
+
+    Keeps the line count of a greedy split at max_width, then uses the narrowest width that
+    still gives that count, so a prompt does not end on a lonely short line. min_width, the
+    widest word, keeps words whole.
+    """
+    lines = split(text, max_width)
+    low, high = min_width, max_width
+    for _ in range(30):
+        middle = (low + high) / 2
+        if len(split(text, middle)) <= len(lines):
+            high = middle
+        else:
+            low = middle
+    return split(text, high)
+
+
+def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_height_mm,
+              portrait):
     # Only worksheet generation needs this dependency. Hugo deployment uses stdlib.
     from reportlab.lib.units import mm
     from reportlab.lib.utils import simpleSplit
     from reportlab.pdfbase.pdfmetrics import getAscentDescent, stringWidth
     from reportlab.pdfgen import canvas
+
+    from worksheet_map import MAP_TEXT_COLOR, TEMPLATE_COLORS, encode, map_lines
 
     for value in (letter_height_mm, x_height_mm, text_height_mm):
         if not isfinite(value) or value <= 0:
@@ -307,7 +359,8 @@ def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_
     if not entries:
         raise ValueError("No pending writing prompts match this selection")
 
-    width, height = RM2_PAGE_SIZE
+    # Landscape by default: longer lines, so prompts need fewer of them.
+    width, height = RM2_PAGE_SIZE if portrait else RM2_PAGE_SIZE[::-1]
     margin = 12 * mm
     panel_width = width - 2 * margin
     font = "Helvetica"
@@ -331,7 +384,7 @@ def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_
     panel_offset = prompt_baseline + abs(descent) * font_size + 1.5 * mm
     row_height = panel_offset + panel_height + 3 * mm
     if first_row_top + row_height > last_row_bottom:
-        raise ValueError("The letter height is too large for the reMarkable 2 worksheet")
+        raise ValueError("The letter height is too large for the reMarkable 2 page")
 
     rows = []
     for entry in entries:
@@ -339,15 +392,51 @@ def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_
         if longest_word > panel_width - 4 * mm:
             raise ValueError(f'Use a smaller --text-height-mm for prompt {entry["id"]}; '
                              "one word is wider than the writing box")
-        lines = simpleSplit(entry["text"], font, font_size, max(panel_width * 0.9, longest_word))
+        lines = even_lines(entry["text"], longest_word, max(panel_width * 0.9, longest_word),
+                           lambda text, line_width: simpleSplit(text, font, font_size, line_width))
         rows.append((entry, lines))
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    pdf = canvas.Canvas(str(output), pagesize=RM2_PAGE_SIZE)
+    pdf = canvas.Canvas(str(output), pagesize=(width, height))
     pdf.setTitle("Website handwriting worksheet")
     pdf.setSubject("reMarkable worksheet for the personal website")
     slots = []
     page_number = 0
+
+    def print_map():
+        """Add pages holding the whole worksheet map as small encoded text (worksheet_map.py)."""
+        writing_pages = page_number
+        data = encode({
+            "worksheet": output.stem, "pages": writing_pages,
+            "size": [round(width, 3), round(height, 3)],
+            "slots": [{key: [round(v, 3) for v in value] if key == "box"
+                       else round(value, 3) if isinstance(value, float) else value
+                       for key, value in slot.items()} for slot in slots]})
+        size, gap = 4, 5.5
+        # Fill each line as far as it fits; the prefix is at most "hwmapNNN/NNN:".
+        prefix = stringWidth("hwmap000/000:~", font, size)
+        parts, start = [], 0
+        while start < len(data):
+            end = start + 1
+            while end < len(data) and prefix + stringWidth(data[start:end + 1], font, size) <= panel_width:
+                end += 1
+            parts.append(data[start:end])
+            start = end
+        top = height - 30 * mm
+        lines_per_page = int((top - 10 * mm) / gap)
+        lines = map_lines(parts)
+        for first in range(0, len(lines), lines_per_page):
+            pdf.showPage()
+            pdf.setFillColor("#262a35")
+            pdf.setFont("Helvetica-Bold", 14)
+            pdf.drawString(margin, height - 12 * mm, "Worksheet map: do not delete this page")
+            pdf.setFont(font, 8)
+            pdf.drawString(margin, height - 18 * mm,
+                           f"The importer reads the writing boxes for pages 1 to {writing_pages} from this text.")
+            pdf.setFillColor(MAP_TEXT_COLOR)
+            pdf.setFont(font, size)
+            for index, line in enumerate(lines[first:first + lines_per_page]):
+                pdf.drawString(margin, top - index * gap, line)
 
     def next_page():
         nonlocal page_number
@@ -365,24 +454,31 @@ def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_
         return first_row_top
 
     top = next_page()
+    rows_per_page = int((last_row_bottom - first_row_top) / row_height)
     for entry, lines in rows:
         word_start = 0
+        # Keep a prompt on one page when it fits on one.
+        if top + len(lines) * row_height > last_row_bottom and len(lines) <= rows_per_page:
+            top = next_page()
         for index, line in enumerate(lines, 1):
             if top + row_height > last_row_bottom:
                 top = next_page()
             pdf.setFillColor("#606979")
             pdf.setFont(font, 7)
-            pdf.drawString(margin, height - top, f'{entry["source"]}   ·   {entry["id"]}')
+            redraw = set(entry.get("redraw", [])) & set(range(word_start, word_start + len(line.split())))
+            pdf.drawString(margin, height - top, f'{entry["source"]}   ·   {entry["id"]}'
+                                                 + ("   ·   redraw" if redraw else ""))
             if len(lines) > 1:
                 pdf.drawRightString(width - margin, height - top, f"{index}/{len(lines)}")
             pdf.setFont(font, font_size)
             pdf.setFillColor("#262a35")
             pdf.drawString(margin + 2 * mm, height - top - prompt_baseline, line)
             panel_top = top + panel_offset
-            pdf.setStrokeColor("#a7abb3")
+            # Template lines only in TEMPLATE_COLORS: the importer takes every other path as ink.
+            pdf.setStrokeColor(TEMPLATE_COLORS["box"])
             pdf.setLineWidth(0.7)
             pdf.rect(margin, height - panel_top - panel_height, panel_width, panel_height, fill=0)
-            pdf.setStrokeColor("#b3b3b3")
+            pdf.setStrokeColor(TEMPLATE_COLORS["guide"])
             pdf.setLineWidth(0.35)
             for guide in (panel_baseline - letter_height, panel_baseline):
                 y = height - panel_top - guide
@@ -399,9 +495,11 @@ def worksheet(catalog, output, page, limit, letter_height_mm, x_height_mm, text_
             })
             word_start += len(line.split())
             top += row_height
+    print_map()
     pdf.save()
+    # The map is printed on the pages; this copy is for mock-export and import-mock.
     write_json(output.with_suffix(".json"), slots)
-    print(f"Wrote {output} and its coordinate map ({len(entries)} prompts, {len(slots)} lines).")
+    print(f"Wrote {output} with its coordinate map ({len(entries)} prompts, {len(slots)} lines).")
 
 
 def mock_export(worksheet_map, output):
@@ -452,78 +550,140 @@ def import_mock(worksheet_map, export, output):
     print(f"Imported demo ink for {len(entries)} writing prompts.")
 
 
-def worksheets_to_import(names, filled):
-    """(blank, filled) PDF pairs for import-pdf.
+def natural_order(path):
+    """Sort key so that home-2 comes before home-10."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", path.stem)]
 
-    A name can be the blank or the filled PDF, or just the file name. Without names, every
-    filled worksheet that has its blank, oldest first, so ink for a prompt redrawn on a later
+
+def worksheets_to_import(names):
+    """Completed worksheet PDFs for import-pdf.
+
+    A name can be a PDF path or a file name in handwriting-worksheets/filled/. Without names,
+    every PDF there, oldest worksheet first by name, so ink for a prompt redrawn on a later
     worksheet replaces the earlier ink.
     """
     if not names:
-        if filled:
-            raise ValueError("--filled needs the worksheet it belongs to")
-        pairs = []
-        for path in sorted((WORKSPACE / "filled").glob("*.pdf")):
-            blank = WORKSPACE / "blank" / path.name
-            if blank.is_file() and blank.with_suffix(".json").is_file():
-                pairs.append((blank, path))
-            else:
-                print(f"Skipping {path.relative_to(SITE)}: blank/ has no worksheet and map for it.")
-        if not pairs:
+        paths = sorted((WORKSPACE / "filled").glob("*.pdf"), key=natural_order)
+        if not paths:
             raise ValueError("handwriting-worksheets/filled/ has no worksheets to import")
-        return sorted(pairs, key=lambda pair: pair[0].stat().st_mtime)
-    if filled and len(names) > 1:
-        raise ValueError("--filled works with one worksheet only")
-    pairs = []
+        return paths
+    paths = []
     for name in names:
         path = Path(name)
         if path.suffix != ".pdf":
             path = path.with_name(path.name + ".pdf")
-        # A blank PDF has its map beside it. Otherwise look the name up in blank/.
-        blank = path if path.with_suffix(".json").is_file() else WORKSPACE / "blank" / path.name
-        pairs.append((blank, filled or WORKSPACE / "filled" / path.name))
-    return pairs
+        paths.append(path if path.is_file() else WORKSPACE / "filled" / path.name)
+    return paths
 
 
-def import_pdf(worksheets, filled, output):
+def import_pdf(worksheets, output):
     try:
         import handwriting_pdf  # noqa: F401
     except ModuleNotFoundError as error:
         if error.name != "pymupdf":
             raise
         raise ValueError("PDF import requires PyMuPDF (uv run ops/handwriting.py ...)") from error
+    from worksheet_map import NoWorksheetMap
 
     output = output or SITE / "static" / MANIFEST
-    pairs = worksheets_to_import(worksheets, filled)
+    paths = worksheets_to_import(worksheets)
     failed = []
-    for blank, filled_pdf in pairs:
-        if len(pairs) > 1:
-            print(f"\n{blank.stem}")
+    for filled in paths:
+        if len(paths) > 1:
+            print(f"\n{filled.stem}")
         try:
-            import_worksheet(blank, filled_pdf, output)
+            import_worksheet(filled, output)
+        except NoWorksheetMap as error:
+            if worksheets:
+                raise
+            print(f"Skipped: {error}.")
         except ValueError as error:
-            if len(pairs) == 1:
+            if len(paths) == 1:
                 raise
             print(f"Not imported: {error}")
-            failed.append(blank.stem)
+            failed.append(filled.stem)
     if failed:
-        raise ValueError(f"\n{len(failed)} of {len(pairs)} worksheets failed: {', '.join(failed)}")
+        raise ValueError(f"\n{len(failed)} of {len(paths)} worksheets failed: {', '.join(failed)}")
 
 
-def import_worksheet(blank, filled, output):
+def update_manifest(output, assets, change):
+    """Apply change(manifest) to the ink manifest, add the SVG assets, and delete unused SVGs.
+
+    Readers see the old manifest until every SVG for the new one is in place.
+    """
     import fcntl
     import os
     from tempfile import TemporaryDirectory
 
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as scratch:
+        staging = Path(scratch)
+        for name, svg in assets.items():
+            (staging / name).write_text(svg, encoding="utf-8")
+        directory = os.open(output.parent, os.O_RDONLY)
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX)
+            current = read_json(output) if output.exists() else {"demo": False, "entries": {}}
+            if current["demo"]:
+                raise ValueError("Use a separate manifest path for real ink instead of the demo")
+            words_dir = output.parent / "words"
+            words_dir.mkdir(exist_ok=True)
+            change(current)
+            for name in assets:
+                (staging / name).replace(words_dir / name)
+            write_json(staging / "manifest.json", current)
+            (staging / "manifest.json").replace(output)
+            used = {Path(word["src"]).name for entry in current["entries"].values()
+                    for word in entry["words"] if "src" in word}
+            for svg in words_dir.glob("*.svg"):
+                if svg.name not in used:
+                    svg.unlink()
+        finally:
+            os.close(directory)
+
+
+EVICTED = WORKSPACE / "filled" / "evicted.json"
+
+
+def refresh_preview(output):
+    """Copy the ink into the local preview build, if there is one, so a reload shows it.
+
+    Only for the site's own manifest. The preview's HTML markers do not depend on the ink, so
+    a new `prepare` is not needed.
+    """
+    import shutil
+
+    preview = WORKSPACE / "site" / MANIFEST
+    if output.resolve() != (SITE / "static" / MANIFEST).resolve() or not preview.parent.is_dir():
+        return
+    words, preview_words = output.parent / "words", preview.parent / "words"
+    preview_words.mkdir(exist_ok=True)
+    for svg in words.glob("*.svg"):
+        if not (preview_words / svg.name).exists():
+            shutil.copy2(svg, preview_words / svg.name)
+    shutil.copy2(output, preview)
+    for svg in preview_words.glob("*.svg"):
+        if not (words / svg.name).exists():
+            svg.unlink()
+    print("Updated the local preview: reload the page to see it.")
+
+
+def import_worksheet(filled, output):
     from handwriting_pdf import read_worksheet_ink
 
-    for path in (blank, blank.with_suffix(".json"), filled):
-        if not path.is_file():
-            raise ValueError(f"{path} does not exist")
-    slots = read_json(blank.with_suffix(".json"))
+    if not filled.is_file():
+        raise ValueError(f"{filled} does not exist")
     prompts = {}
     warnings = []
-    for slot, words, problem in read_worksheet_ink(blank, filled, slots, warnings):
+    # Word breaks read by hand for rows whose gaps are ambiguous (see ops/README.md).
+    breaks_file = WORKSPACE / "filled" / "word-breaks.json"
+    word_breaks = read_json(breaks_file) if breaks_file.is_file() else {}
+    sheet, rows = read_worksheet_ink(filled, warnings, word_breaks)
+    if sheet != filled.stem:
+        print(f"Worksheet {sheet}, saved as {filled.name}.")
+    # Words evicted from this worksheet's ink with `evict`, so they are not imported again.
+    evicted = (read_json(EVICTED) if EVICTED.is_file() else {}).get(sheet, {})
+    for slot, words, problem in rows:
         prompts.setdefault(slot["id"], []).append((slot, words))
         if problem:
             print(f'Page {slot["page"]}, prompt {slot["id"]}, '
@@ -533,7 +693,7 @@ def import_worksheet(blank, filled, output):
 
     entries = {}
     assets = {}
-    blank_count = incomplete_count = 0
+    blank_count = partial_count = 0
     for identity, rows in prompts.items():
         tokens = []
         digest = rows[0][0]["fingerprint"]
@@ -546,50 +706,83 @@ def import_worksheet(blank, filled, output):
         if all(not words for _, words in rows):
             blank_count += 1
             continue
-        if any(not words for _, words in rows):
-            incomplete_count += 1
-            continue
+        # Rows without usable ink (left empty, or words that could not be told apart) keep
+        # their words typed: those words get no image.
+        partial_count += any(not words for _, words in rows)
 
         words = []
-        for index, (token, word) in enumerate(zip(tokens, (item for _, row in rows for item in row),
-                                                 strict=True)):
-            svg = word.pop("svg")
-            name = f"{identity}-{index + 1}-{fingerprint(svg)[:16]}.svg"
-            assets[name] = svg
-            words.append({"text": token, "src": f"words/{name}", **word})
+        for slot, row in rows:
+            row_tokens = slot["text"].split()
+            for token, word in zip(row_tokens, row or [None] * len(row_tokens), strict=True):
+                if word is None:
+                    words.append({"text": token})
+                elif len(words) in evicted.get(identity, []):
+                    words.append({"text": token, "evicted": True})
+                else:
+                    svg = word.pop("svg")
+                    name = f"{identity}-{len(words) + 1}-{fingerprint(svg)[:16]}.svg"
+                    assets[name] = svg
+                    words.append({"text": token, "src": f"words/{name}", "sheet": sheet, **word})
         entries[identity] = {"fingerprint": digest, "words": words}
 
-    if entries:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=output.parent) as scratch:
-            staging = Path(scratch)
-            for name, svg in assets.items():
-                (staging / name).write_text(svg, encoding="utf-8")
-            # Readers see the old manifest until every SVG for the new one is in place.
-            directory = os.open(output.parent, os.O_RDONLY)
-            try:
-                fcntl.flock(directory, fcntl.LOCK_EX)
-                current = read_json(output) if output.exists() else {"demo": False, "entries": {}}
-                if current["demo"]:
-                    raise ValueError("Use a separate manifest path for real ink instead of the demo")
-                words_dir = output.parent / "words"
-                words_dir.mkdir(exist_ok=True)
-                for name in assets:
-                    (staging / name).replace(words_dir / name)
-                current["entries"].update(entries)
-                write_json(staging / "manifest.json", current)
-                (staging / "manifest.json").replace(output)
-                # Words replaced by this import are no longer referenced.
-                used = {Path(word["src"]).name for entry in current["entries"].values()
-                        for word in entry["words"]}
-                for svg in words_dir.glob("*.svg"):
-                    if svg.name not in used:
-                        svg.unlink()
-            finally:
-                os.close(directory)
+    def merged(word, before):
+        """New ink wins. Otherwise keep the earlier word, unless it is this sheet's evicted ink."""
+        if "src" in word:
+            return word
+        if "src" in before and not (word.get("evicted") and before.get("sheet") == sheet):
+            return before
+        return word if word.get("evicted") else before
 
-    print(f"Imported {len(entries)} prompts. Skipped {blank_count} without usable ink "
-          f"and {incomplete_count} with incomplete rows.")
+    def change(current):
+        for identity, entry in entries.items():
+            earlier = current["entries"].get(identity)
+            if earlier and earlier["fingerprint"] == entry["fingerprint"]:
+                entry["words"] = [merged(word, before) for word, before
+                                  in zip(entry["words"], earlier["words"], strict=True)]
+            current["entries"][identity] = entry
+
+    if entries:
+        update_manifest(output, assets, change)
+        refresh_preview(output)
+    print(f"Imported {len(entries)} prompts, {partial_count} of them partly (rows without usable "
+          f"ink stay typed). Skipped {blank_count} without any ink.")
+
+
+def evict(words, output):
+    """Turn imported words back into typed text, so they can be written again."""
+    output = output or SITE / "static" / MANIFEST
+    targets = []
+    for spec in words:
+        identity, separator, index = spec.rpartition(":")
+        if not separator or not identity or not index.isdigit():
+            raise ValueError(f"Expected <prompt id>:<word index>, not {spec!r}")
+        targets.append((identity, int(index)))
+    record = read_json(EVICTED) if EVICTED.is_file() else {}
+    evicted = []
+
+    def change(current):
+        for identity, index in targets:
+            entry = current["entries"].get(identity)
+            if entry is None or index >= len(entry["words"]):
+                raise ValueError(f"The manifest has no word {identity}:{index}")
+            word = entry["words"][index]
+            if "src" not in word:
+                print(f'{identity}:{index} ("{word["text"]}") has no ink already.')
+                continue
+            # Ink imported before words recorded their worksheet cannot be imported again.
+            indexes = record.setdefault(word.get("sheet", ""), {}).setdefault(identity, [])
+            if index not in indexes:
+                indexes.append(index)
+                indexes.sort()
+            entry["words"][index] = {"text": word["text"], "evicted": True}
+            evicted.append(word["text"])
+
+    update_manifest(output, {}, change)
+    if evicted:
+        write_json(EVICTED, record)
+        refresh_preview(output)
+    print(f"Evicted {len(evicted)} words: {' '.join(evicted)}. `prepare` and `worksheet` "
+          "now include their prompts, with the rows to redraw marked.")
 
 
 def main():
@@ -603,7 +796,7 @@ def main():
     command.add_argument("--catalog", type=Path)
     command.add_argument("--base-url", help="Passed to hugo --baseURL")
     command = commands.add_parser(
-        "worksheet", help="Create a worksheet PDF and its JSON coordinate map",
+        "worksheet", help="Create a worksheet PDF, its coordinate map printed on each page",
         description="Without --catalog, run prepare first. Without OUTPUT, write "
                     "handwriting-worksheets/blank/<date>-<page>.pdf.")
     command.add_argument("output", type=Path, nargs="?")
@@ -618,6 +811,8 @@ def main():
     command.add_argument("--text-height-mm", type=float, default=7,
                          help="Capital height of the typed prompt in millimetres (default: 7). "
                               "Smaller puts more words in each box.")
+    command.add_argument("--portrait", action="store_true",
+                         help="Portrait pages instead of landscape (shorter lines, more of them)")
     command = commands.add_parser("mock-export", help="Simulate word boxes from the worksheet")
     command.add_argument("worksheet_map", type=Path)
     command.add_argument("output", type=Path)
@@ -627,20 +822,27 @@ def main():
     command.add_argument("output", type=Path)
     command = commands.add_parser(
         "import-pdf", help="Import the ink from completed worksheets",
-        description="Import the ink from completed worksheets into the manifest. Name a worksheet "
-                    "by its blank or filled PDF, or just its file name. Without names, import "
-                    "every worksheet in handwriting-worksheets/filled/ that has its blank, "
-                    "oldest first.")
-    command.add_argument("worksheets", nargs="*", help="e.g. 2026-11-24-home-3")
-    command.add_argument("--filled", type=Path,
-                         help="Completed PDF kept elsewhere than handwriting-worksheets/filled/ "
-                              "(with one worksheet)")
+        description="Import the ink from completed worksheets (the reMarkable exports, which carry "
+                    "their own map) into the manifest. Name a worksheet by its PDF, or by its file "
+                    "name in handwriting-worksheets/filled/. Without names, import every worksheet "
+                    "there, oldest first.")
+    command.add_argument("worksheets", nargs="*", help="e.g. 2026-12-11-home")
     command.add_argument("--output", type=Path,
                          help="Destination ink.json manifest (default: static/handwriting/ink.json)")
+    command = commands.add_parser(
+        "evict", help="Turn imported words back into typed text, to write them again",
+        description="Evict words picked in ?handwriting=debug (Copy command there). They become "
+                    "typed text, their prompts go on the next worksheet with those rows marked "
+                    "redraw, and handwriting-worksheets/filled/evicted.json keeps them from being "
+                    "imported again from their worksheet.")
+    command.add_argument("words", nargs="+", help="<prompt id>:<word index>, e.g. 8039d6c4f683fa82197e:10")
+    command.add_argument("--output", type=Path,
+                         help="The ink.json manifest (default: static/handwriting/ink.json)")
     args = vars(parser.parse_args())
     action = args.pop("command")
     handlers = {"prepare": prepare, "worksheet": worksheet,
-                "mock-export": mock_export, "import-mock": import_mock, "import-pdf": import_pdf}
+                "mock-export": mock_export, "import-mock": import_mock, "import-pdf": import_pdf,
+                "evict": evict}
     try:
         handlers[action](**args)
     except (OSError, ValueError) as error:

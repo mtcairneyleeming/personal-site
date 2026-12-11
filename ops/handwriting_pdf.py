@@ -5,8 +5,9 @@ import re
 
 import pymupdf
 
+from worksheet_map import TAG, NoWorksheetMap, decode, is_template_color
 
-MATCH_TOLERANCE = 0.2
+
 # Ink that touches no box joins the nearest box within this many letter heights.
 NEAREST_BOX_LETTER_HEIGHTS = 1.0
 WORD_PADDING = 0.4
@@ -20,6 +21,9 @@ DEFAULT_X_HEIGHT_RATIO = 0.4
 # the font declares its x-height (which sets ex) slightly below the drawn one. The writing's band
 # is scaled to the same height. Re-measure this if the site font changes.
 TYPE_BAND_EX = 1.10
+# The writing is measured along the centres of its strokes, drawn this thin (points), so the
+# pen width does not change its size: a thicker pen gives thicker strokes, not smaller writing.
+MEASURE_STROKE_WIDTH = 0.25
 # Measuring the writing needs this many rows with ink; otherwise the printed guides are used.
 MIN_MEASURED_ROWS = 3
 PIXELS_PER_POINT = 4
@@ -40,41 +44,6 @@ def item_points(item):
     raise ValueError(f"Unsupported PDF drawing operation {operator!r}")
 
 
-def geometry(path, sx, sy):
-    operators = []
-    coordinates = []
-    for item in path["items"]:
-        operators.append(item[0])
-        points = item_points(item)
-        if item[0] == "re":
-            points = sorted(points, key=lambda point: (point.x, point.y))
-        elif len(path["items"]) == 1 and item[0] == "l":
-            points = sorted(points, key=lambda point: (point.x, point.y))
-        coordinates.extend(value for point in points for value in (point.x * sx, point.y * sy))
-    return tuple(operators), coordinates
-
-
-def subtract_drawings(original, exported, sx, sy):
-    """Match template paths by geometry, allowing rounding and uniform PDF scaling."""
-    remaining = defaultdict(list)
-    for path in original:
-        key, coordinates = geometry(path, 1, 1)
-        remaining[key].append(coordinates)
-
-    ink = []
-    for path in exported:
-        key, coordinates = geometry(path, sx, sy)
-        candidates = remaining.get(key, [])
-        match = next((index for index, candidate in enumerate(candidates)
-                      if all(abs(a - b) <= MATCH_TOLERANCE
-                             for a, b in zip(coordinates, candidate, strict=True))), None)
-        if match is None:
-            ink.append(path)
-        else:
-            candidates.pop(match)
-    return ink, sum(map(len, remaining.values()))
-
-
 def path_bounds(path, sx, sy):
     rect = path["rect"]
     padding = (path["width"] or 0) / 2
@@ -82,8 +51,12 @@ def path_bounds(path, sx, sy):
                         (rect.x1 + padding) * sx, (rect.y1 + padding) * sy)
 
 
-def word_groups(paths, count, letter_height):
-    """Use the largest horizontal gaps, declining close or competing boundaries."""
+def word_groups(paths, count, letter_height, breaks=None):
+    """Use the largest horizontal gaps, declining close or competing boundaries.
+
+    breaks, from word-breaks.json, gives the x positions (worksheet points) between words
+    instead, for rows where the gaps alone are ambiguous.
+    """
     clusters = []
     for path, bounds in sorted(paths, key=lambda item: item[1].x0):
         if clusters and bounds.x0 <= clusters[-1][1].x1:
@@ -95,6 +68,16 @@ def word_groups(paths, count, letter_height):
 
     if len(clusters) < count:
         raise ValueError(f"found only {len(clusters)} separable groups for {count} words")
+    if breaks is not None:
+        if len(breaks) != count - 1 or list(breaks) != sorted(breaks):
+            raise ValueError(f"word-breaks.json needs {count - 1} increasing positions for this row")
+        for _, bounds in clusters:
+            if any(bounds.x0 < x < bounds.x1 for x in breaks):
+                raise ValueError("a break in word-breaks.json runs through connected ink")
+        splits = [sum(bounds.x1 <= x for _, bounds in clusters) for x in breaks]
+        if len(set([0, *splits, len(clusters)])) != count + 1:
+            raise ValueError("word-breaks.json leaves a word without ink")
+        return group_clusters(clusters, splits)
     gaps = sorted(((right.x0 - left.x1, index)
                    for index, ((_, left), (_, right)) in enumerate(zip(clusters, clusters[1:]), 1)),
                   reverse=True)
@@ -104,7 +87,11 @@ def word_groups(paths, count, letter_height):
         if smallest_split < letter_height * 0.08 or next_gap >= smallest_split * 0.85:
             raise ValueError(f"could not confidently split the ink into {count} words")
 
-    splits = sorted(index for _, index in gaps[:count - 1])
+    return group_clusters(clusters, sorted(index for _, index in gaps[:count - 1]))
+
+
+def group_clusters(clusters, splits):
+    """Words from runs of clusters, split before each index in splits."""
     words = []
     start = 0
     for end in [*splits, len(clusters)]:
@@ -171,7 +158,7 @@ def guide_x_height(slot):
 
 
 def measure_writing(rows):
-    """Where the small letters actually sit, from how densely the ink covers each height.
+    """Where the small letters actually sit, from how densely the stroke centres cover each height.
 
     rows holds (slot, strokes, sx, sy) for every box with ink on one worksheet. The body of the
     small letters is the densest band of ink. Its edges, where the density falls to half,
@@ -190,7 +177,8 @@ def measure_writing(rows):
         baseline = slot["box"][1] + slot["baseline"]
         left = min(extent.x0 for _, extent in strokes)
         width = max(extent.x1 for _, extent in strokes) - left
-        markup = "".join(svg_path(path, sx, sy) for path, _ in strokes)
+        markup = re.sub(r'stroke-width="[\d.]+"', f'stroke-width="{MEASURE_STROKE_WIDTH}"',
+                        "".join(svg_path(path, sx, sy) for path, _ in strokes))
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * PIXELS_PER_POINT:.2f}" '
                f'height="{steps}" viewBox="{left:.4f} {baseline - above:.4f} {width:.4f} '
                f'{below + above:.4f}">{markup}</svg>')
@@ -270,44 +258,60 @@ def nearest_box(extent, boxes):
     return min(distances)[1] if distances else None
 
 
-def read_worksheet_ink(blank_path, filled_path, slots, warnings):
-    """Ink per writing box as (slot, words, problem). Notes go in warnings."""
-    rows = defaultdict(list)
-    for slot in slots:
-        if not slot.get("letter_height") or "baseline" not in slot:
-            raise ValueError("Regenerate the worksheet map with letter height and baseline coordinates")
-        rows[slot["page"]].append(slot)
+def read_worksheet_map(filled):
+    """The worksheet map printed on the pages after the writing pages, with slots by page."""
+    pages_with_map = [number for number, page in enumerate(filled, 1) if TAG in page.get_text()]
+    if not pages_with_map:
+        raise NoWorksheetMap("No worksheet map is printed in it (made before maps were printed, "
+                             "or not a worksheet)")
+    worksheet_map = decode("".join(filled[number - 1].get_text() for number in pages_with_map))
+    if min(pages_with_map) <= worksheet_map["pages"] or len(filled) < worksheet_map["pages"]:
+        raise ValueError(f"The map is for {worksheet_map['pages']} writing pages followed by the "
+                         f"map, but this PDF has it on page {min(pages_with_map)} of {len(filled)}. "
+                         "Were pages added or removed on the reMarkable?")
+    by_page = defaultdict(list)
+    for slot in worksheet_map["slots"]:
+        by_page[slot["page"]].append(slot)
+    return worksheet_map, dict(by_page)
 
+
+def read_worksheet_ink(filled_path, warnings, word_breaks=None):
+    """(worksheet name, [(slot, words, problem)]) for each writing box. Notes go in warnings.
+
+    Everything comes from the exported PDF: the map printed after the writing pages, and the
+    ink, which is every vector path not drawn in a template colour. word_breaks optionally
+    maps worksheet name -> "prompt id:first word" -> break positions, for ambiguous rows.
+    """
     results = []
     written = []  # (position in results, (slot, strokes, sx, sy)) for boxes with ink
-    with pymupdf.open(blank_path) as blank, pymupdf.open(filled_path) as filled:
-        if not blank.is_pdf or not filled.is_pdf:
-            raise ValueError("Both worksheet files must be PDFs")
-        if len(blank) != len(filled):
-            raise ValueError("The completed PDF must have the same pages as the blank worksheet")
-        if not rows or not set(rows) <= set(range(1, len(blank) + 1)):
-            raise ValueError("The worksheet map references missing pages")
-        for number, page_slots in sorted(rows.items()):
-            original, exported = blank[number - 1], filled[number - 1]
-            sx = original.rect.width / exported.rect.width
-            sy = original.rect.height / exported.rect.height
-            if original.rotation or exported.rotation or abs(sx / sy - 1) > 0.005:
+    with pymupdf.open(filled_path) as filled:
+        if not filled.is_pdf:
+            raise ValueError("The worksheet must be a PDF")
+        worksheet_map, slots_by_page = read_worksheet_map(filled)
+        name = worksheet_map["worksheet"]
+        breaks_by_row = (word_breaks or {}).get(name, {})
+        width, height = worksheet_map["size"]
+        for number, page_slots in sorted(slots_by_page.items()):
+            exported = filled[number - 1]
+            sx = width / exported.rect.width
+            sy = height / exported.rect.height
+            if exported.rotation or abs(sx / sy - 1) > 0.005:
                 raise ValueError(f"Page {number} has a different orientation or aspect ratio")
             if exported.get_image_info():
                 raise ValueError(f"Page {number} contains raster images. This importer needs a vector worksheet export")
-            original_text = " ".join(original.get_text().split())
-            exported_text = " ".join(exported.get_text().split())
-            if exported_text and exported_text != original_text:
-                raise ValueError(f"Page {number} does not match the blank worksheet text")
-            template = original.get_drawings()
-            ink, missing = subtract_drawings(template, exported.get_drawings(), sx, sy)
-            if not template or missing:
-                raise ValueError(f"Page {number} does not match the blank worksheet vector layout")
+            for slot in page_slots:
+                if not slot.get("letter_height") or "baseline" not in slot:
+                    raise ValueError(f"Page {number}: the worksheet map has no letter height or baseline")
+            drawings = exported.get_drawings()
+            ink = [path for path in drawings
+                   if not (is_template_color(path.get("color")) and path.get("fill") is None)]
+            if len(ink) == len(drawings):
+                raise ValueError(f"Page {number} has none of the worksheet's template lines")
             paths = [(path, path_bounds(path, sx, sy)) for path in ink]
             boxes = [(slot, pymupdf.Rect(x, y, x + w, y + h))
                      for slot in page_slots for x, y, w, h in [slot["box"]]]
             for slot, box in boxes:
-                if not original.rect.contains(box) or box.is_empty:
+                if not pymupdf.Rect(0, 0, width, height).contains(box) or box.is_empty:
                     raise ValueError(f"Invalid writing box on page {number}")
             # Each stroke belongs to one box, so ink over an edge stays with the row it was written in.
             assigned = defaultdict(list)
@@ -336,10 +340,11 @@ def read_worksheet_ink(blank_path, filled_path, slots, warnings):
         warnings.append("Too little writing to measure it; using the printed guides.")
     for position, (slot, strokes, sx, sy) in written:
         try:
-            groups = word_groups(strokes, len(slot["text"].split()), slot["letter_height"])
+            breaks = breaks_by_row.get(f'{slot["id"]}:{slot.get("word_start", 0)}')
+            groups = word_groups(strokes, len(slot["text"].split()), slot["letter_height"], breaks)
             words = [vector_word(group, extent, slot, sx, sy, measured) for group, extent in groups]
         except ValueError as error:
             results[position] = (slot, [], str(error))
         else:
             results[position] = (slot, words, None)
-    return results
+    return name, results

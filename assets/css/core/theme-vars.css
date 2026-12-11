@@ -18,6 +18,9 @@
     --border: rgb(238, 238, 238);
     --darkcolor: #6a7ba2;
     --lightcolor: #cbd1de;
+    /* Links in running text: typed ones dark, handwritten ones brighter (handwriting.css). */
+    --link-color: #22408a;
+    --link-ink-color: #2f6fe0;
     --semibold: 500;
     --homesize: 1rem;
     --textsize: 1.125rem;
